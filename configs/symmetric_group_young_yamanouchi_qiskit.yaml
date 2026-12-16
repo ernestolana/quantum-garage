@@ -1,0 +1,24 @@
+name: symmetric_group_young_yamanouchi_qiskit
+algorithm: matrix_elements_and_multiplicity_coefficients_of_group_representations
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: s4_hook_3_1
+  problem_type: symmetric_irrep_element
+  row_index: 0
+  col_index: 0
+  quadrature: real
+
+hyperparameters:
+  method: young_yamanouchi_direct
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

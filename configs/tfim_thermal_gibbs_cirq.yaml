@@ -1,0 +1,27 @@
+algorithm: preparing_eigenstates_and_thermal_states
+name: tfim_thermal_gibbs_cirq
+language:
+  source_language: cirq
+  target_language: cirq
+parameters:
+  hamiltonian:
+    model: tfim
+    num_qubits: 2
+    j_coupling: 1.0
+    h_field: 0.6
+  state_type: thermal
+  beta: 1.25
+  thermal_representation: mixed
+  observables:
+    - ZZ: -1.0
+      XI: -0.6
+      IX: -0.6
+    - ZI: 1.0
+hyperparameters:
+  method: qite
+  error_budget: 1.0e-3
+compilation:
+  optimization_level: 1
+platform:
+  provider: cirq_simulator
+  mode: statevector

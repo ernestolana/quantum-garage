@@ -1,0 +1,25 @@
+name: frobenius_curve_zeta_cirq
+algorithm: zeta_functions
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  curve: elliptic_f5_weierstrass
+  zeta_type: curve_hasse_weil
+  extension_r: 2
+  quadrature: real
+  observables:
+    - Z: 1.0
+
+hyperparameters:
+  method: frobenius_unitary_interferometer
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

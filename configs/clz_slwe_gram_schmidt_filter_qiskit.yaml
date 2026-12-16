@@ -1,0 +1,22 @@
+name: clz_slwe_gram_schmidt_filter_qiskit
+algorithm: lattice_problems_by_filtering
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: clz_slwe_uniform_q5_b1
+  problem_type: slwe_linear_filtering
+  filter_shift_y: 4
+
+hyperparameters:
+  method: gram_schmidt_slwe_filter
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

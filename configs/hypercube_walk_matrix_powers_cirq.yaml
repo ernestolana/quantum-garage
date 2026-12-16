@@ -1,0 +1,20 @@
+algorithm: matrix_powers
+name: hypercube_walk_matrix_powers_cirq
+language:
+  source_language: cirq
+  target_language: cirq
+parameters:
+  matrix: hypercube_walk_3d
+  power: 4
+  problem_type: diagonal_element
+  row_index: 0
+  observables:
+    - Z: 1.0
+hyperparameters:
+  method: cfree_prep_pauli_lcu
+  error_budget: 1.0e-5
+compilation:
+  optimization_level: 1
+platform:
+  provider: cirq_simulator
+  mode: statevector

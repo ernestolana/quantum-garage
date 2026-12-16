@@ -1,0 +1,26 @@
+name: hamming_macwilliams_qiskit
+algorithm: weight_enumerators
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  code: hamming_7_4
+  enumerator_type: classical
+  x_var: 1.5
+  y_var: 2.5
+  quadrature: real
+  observables:
+    - Z: 1.0
+
+hyperparameters:
+  method: macwilliams_dual_interferometer
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

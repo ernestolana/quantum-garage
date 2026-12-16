@@ -1,0 +1,21 @@
+name: jsw_dqi_max_xorsat_cirq
+algorithm: optimization_by_decoded_quantum_interferometry
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: max_xorsat_parity_4x3
+  problem_type: max_xorsat
+
+hyperparameters:
+  method: dqi_max_xorsat_qft
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

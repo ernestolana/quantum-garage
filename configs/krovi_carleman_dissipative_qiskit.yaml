@@ -1,0 +1,23 @@
+name: krovi_carleman_dissipative_qiskit
+algorithm: solving_nonlinear_differential_equations
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: carleman_dissipative_quadratic_2
+  problem_type: dissipative_quadratic_ode_state
+
+hyperparameters:
+  method: krovi_carleman_taylor_qlsa
+  carleman_order: 3
+  taylor_order_k: 4
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

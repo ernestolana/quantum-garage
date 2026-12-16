@@ -1,0 +1,23 @@
+name: shepherd_bremner_iqp_cirq
+algorithm: probabilistic_sampling
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: shepherd_bremner_qr_5
+  distribution_type: iqp_x_program
+  observables:
+    - ZIIII: 1.0
+
+hyperparameters:
+  method: iqp_x_program
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

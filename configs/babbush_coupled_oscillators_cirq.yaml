@@ -1,0 +1,21 @@
+name: babbush_coupled_oscillators_cirq
+algorithm: solving_linear_differential_equations
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: babbush_expander_oscillators_4
+  problem_type: coupled_harmonic_oscillators
+
+hyperparameters:
+  method: semiclassical_ode_interferometer
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

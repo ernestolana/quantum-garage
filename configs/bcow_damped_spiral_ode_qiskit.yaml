@@ -1,0 +1,22 @@
+name: bcow_damped_spiral_ode_qiskit
+algorithm: solving_linear_differential_equations
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: inhomogeneous_damped_spiral_4
+  problem_type: inhomogeneous_ode_state_expectation
+
+hyperparameters:
+  method: bcow_taylor_series_qlsa
+  taylor_order_k: 5
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

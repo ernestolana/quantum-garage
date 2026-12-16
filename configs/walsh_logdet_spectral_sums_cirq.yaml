@@ -1,0 +1,21 @@
+name: walsh_logdet_spectral_sums_cirq
+algorithm: estimating_determinants_and_other_spectral_sums
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: walsh_hadamard_z2_spd_4
+  problem_type: log_determinant
+
+hyperparameters:
+  method: semiclassical_spectral_sum_interferometer
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

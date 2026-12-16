@@ -1,0 +1,28 @@
+algorithm: simulating_quantum_hamiltonian_dynamics
+name: heisenberg_qubitization_qsp
+language:
+  source_language: qiskit
+  target_language: qiskit
+  bridge_mode: ir_direct
+  endianness: big
+parameters:
+  hamiltonian:
+    model: heisenberg
+    num_qubits: 2
+    jx: 0.7
+    jy: 0.5
+    jz: 1.1
+    hz: 0.3
+  evolution_time: 1.1
+  initial_state: "10"
+  observables:
+    - ZI: 1.0
+    - ZZ: 1.0
+hyperparameters:
+  method: qubitization_qsp
+  error_budget: 1.0e-08
+compilation:
+  optimization_level: 1
+platform:
+  provider: local_simulator
+  mode: statevector

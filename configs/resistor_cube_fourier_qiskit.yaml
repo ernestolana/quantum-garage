@@ -1,0 +1,23 @@
+name: resistor_cube_fourier_qiskit
+algorithm: electrical_resistance
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  network: resistor_cube_q3_body
+  problem_type: effective_resistance
+  source_vertex: 0
+  target_vertex: 7
+
+hyperparameters:
+  method: cayley_hypercube_fourier_circuit
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

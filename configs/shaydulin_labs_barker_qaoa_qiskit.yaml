@@ -1,0 +1,22 @@
+name: shaydulin_labs_barker_qaoa_qiskit
+algorithm: quantum_approximate_optimization
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: labs_barker_n5
+  problem_type: labs_merit_factor
+  depth_p: 2
+
+hyperparameters:
+  method: labs_quartic_sidelobe_qaoa
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

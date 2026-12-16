@@ -1,0 +1,28 @@
+name: tfim_quantum_partition_qiskit
+algorithm: partition_functions
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  model_type: quantum_gibbs
+  hamiltonian:
+    model: tfim
+    num_qubits: 2
+    j_coupling: 1.0
+    h_field: 0.7
+  beta: 1.2
+  observables:
+    - Z: 1.0
+
+hyperparameters:
+  method: qsvt_gibbs_trace
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

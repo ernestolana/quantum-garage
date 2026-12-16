@@ -1,0 +1,27 @@
+algorithm: simulating_quantum_hamiltonian_dynamics
+name: h2_sto3g_cirq_bridge
+language:
+  source_language: qiskit
+  target_language: cirq
+  bridge_mode: ir_direct
+  endianness: big
+parameters:
+  hamiltonian:
+    model: h2
+    representation: 2qubit
+  evolution_time: 1.25
+  initial_state: "01"
+  observables:
+    - IZ: 1.0
+    - ZI: 1.0
+    - XX: 1.0
+hyperparameters:
+  method: suzuki_trotter
+  suzuki_order: 2
+  error_budget: 1.0e-05
+compilation:
+  optimization_level: 1
+platform:
+  provider: cirq_simulator
+  mode: statevector
+  shots: 4096

@@ -1,0 +1,21 @@
+name: vlasov_plasma_hermite_cirq
+algorithm: solving_nonlinear_differential_equations
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: vlasov_landau_hermite_4
+  problem_type: vlasov_poisson_plasma_pde
+
+hyperparameters:
+  method: engel_vlasov_hermite_hamiltonian
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

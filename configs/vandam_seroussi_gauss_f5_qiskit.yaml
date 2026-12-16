@@ -1,0 +1,17 @@
+name: vandam_seroussi_gauss_f5_qiskit
+algorithm: gauss_sums
+language:
+  source_language: qiskit
+  target_language: qiskit
+parameters:
+  instance: f5_quartic_primitive
+  problem_type: prime_field_gauss_sum
+hyperparameters:
+  method: vandam_seroussi_qpe
+  num_phase_qubits: 4
+  error_budget: 0.001
+compilation:
+  compilation_mode: full_circuit
+execution:
+  backend: statevector
+  shots: 0

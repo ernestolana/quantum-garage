@@ -1,0 +1,17 @@
+name: cdpr_structured_lattice_m8_qiskit
+algorithm: structured_lattices
+language:
+  source_language: qiskit
+  target_language: qiskit
+parameters:
+  instance: cyc_m8_short_generator
+  problem_type: cyclotomic_short_generator
+hyperparameters:
+  method: cdpr_cyclotomic_short_generator_hsp
+  hsp_grid_qubits: 2
+  error_budget: 0.001
+compilation:
+  compilation_mode: full_circuit
+execution:
+  backend: statevector
+  shots: 0

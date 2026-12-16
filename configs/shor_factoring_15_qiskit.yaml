@@ -1,0 +1,23 @@
+name: shor_factoring_15_qiskit
+algorithm: factoring
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: shor_15_canonical
+  problem_type: prime_factorization
+  integer_n: 15
+  base_a: 2
+
+hyperparameters:
+  method: shor_order_finding_qft
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

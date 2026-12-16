@@ -1,0 +1,22 @@
+name: glm_dyadic_spectral_sums_qiskit
+algorithm: estimating_determinants_and_other_spectral_sums
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: glm_dyadic_spd_4
+  problem_type: log_determinant
+
+hyperparameters:
+  method: glm_quantum_spectral_sampling_qpe
+  qpe_precision_bits: 3
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

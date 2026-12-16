@@ -1,0 +1,21 @@
+algorithm: knot_invariants
+name: trefoil_jones_dqc1_qiskit
+language:
+  source_language: qiskit
+  target_language: qiskit
+parameters:
+  knot: trefoil
+  closure: trace
+  invariant_type: jones
+  root_of_unity_k: 5
+  quadrature: real
+  observables:
+    - Z: 1.0
+hyperparameters:
+  method: dqc1_shor_jordan
+  error_budget: 1.0e-4
+compilation:
+  optimization_level: 1
+platform:
+  provider: local_simulator
+  mode: statevector

@@ -1,0 +1,21 @@
+algorithm: knot_invariants
+name: figure_eight_plat_jones_cirq
+language:
+  source_language: cirq
+  target_language: cirq
+parameters:
+  knot: figure_eight
+  closure: plat
+  invariant_type: jones
+  root_of_unity_k: 7
+  quadrature: real
+  observables:
+    - Z: 1.0
+hyperparameters:
+  method: ajl_control_free
+  error_budget: 1.0e-4
+compilation:
+  optimization_level: 1
+platform:
+  provider: cirq_simulator
+  mode: statevector

@@ -1,0 +1,22 @@
+name: hhl_dyadic_spd_qiskit
+algorithm: linear_systems
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: hhl_dyadic_spd_4
+  problem_type: solution_state_expectation
+
+hyperparameters:
+  method: hhl_phase_estimation_inversion
+  hhl_clock_qubits: 3
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

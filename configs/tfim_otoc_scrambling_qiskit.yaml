@@ -1,0 +1,27 @@
+algorithm: quantum_chaos_and_dynamical_correlations
+name: tfim_otoc_scrambling_qiskit
+language:
+  source_language: qiskit
+  target_language: qiskit
+parameters:
+  hamiltonian:
+    model: tfim
+    num_qubits: 3
+    j_coupling: 1.0
+    h_field: 0.75
+  evolution_time: 0.9
+  correlation_type: otoc
+  ensemble: infinite_temperature
+  operator_w: Z0
+  operator_v: X2
+  observables:
+    - Z: 1.0
+hyperparameters:
+  method: swingle_interferometric
+  suzuki_order: 2
+  error_budget: 1.0e-4
+compilation:
+  optimization_level: 1
+platform:
+  provider: local_simulator
+  mode: statevector

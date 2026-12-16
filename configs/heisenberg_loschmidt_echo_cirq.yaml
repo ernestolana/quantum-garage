@@ -1,0 +1,31 @@
+algorithm: quantum_chaos_and_dynamical_correlations
+name: heisenberg_loschmidt_echo_cirq
+language:
+  source_language: cirq
+  target_language: cirq
+parameters:
+  hamiltonian:
+    model: heisenberg
+    num_qubits: 2
+    jx: 1.0
+    jy: 0.8
+    jz: 1.2
+    hz: 0.3
+  evolution_time: 0.75
+  correlation_type: loschmidt_echo
+  ensemble: infinite_temperature
+  perturbation:
+    ZI: 0.7
+    IX: 0.4
+  perturbation_strength: 0.35
+  observables:
+    - Z: 1.0
+hyperparameters:
+  method: dqc1_hadamard_trace
+  suzuki_order: 2
+  error_budget: 1.0e-4
+compilation:
+  optimization_level: 1
+platform:
+  provider: cirq_simulator
+  mode: statevector

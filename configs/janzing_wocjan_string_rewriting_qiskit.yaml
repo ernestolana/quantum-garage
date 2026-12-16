@@ -1,0 +1,25 @@
+name: janzing_wocjan_string_rewriting_qiskit
+algorithm: string_rewriting
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  system: janzing_wocjan_bqp_4
+  steps: 3
+  problem_type: path_difference
+  quadrature: real
+  observables:
+    - Z: 1.0
+
+hyperparameters:
+  method: chebyshev_qsvt_rewriting
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

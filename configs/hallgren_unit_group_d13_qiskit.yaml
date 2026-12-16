@@ -1,0 +1,22 @@
+name: hallgren_unit_group_d13_qiskit
+algorithm: unit_group
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: unit_q_sqrt13_maximal_order
+  problem_type: real_quadratic_unit_group
+
+hyperparameters:
+  method: hallgren_regulator_lattice_hsp
+  qft_qubits_per_coord: 4
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

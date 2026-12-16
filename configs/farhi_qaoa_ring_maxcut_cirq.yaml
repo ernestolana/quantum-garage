@@ -1,0 +1,22 @@
+name: farhi_qaoa_ring_maxcut_cirq
+algorithm: quantum_approximate_optimization
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: ring_of_disagreements_c4
+  problem_type: maxcut
+  depth_p: 1
+
+hyperparameters:
+  method: farhi_standard_qaoa
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

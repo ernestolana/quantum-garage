@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}          % Times text and math
+\usepackage[scaled=0.88]{couriers}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\graphicspath{{figures/}}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{#1}\caption{#3}\label{fig:#1}\end{figure}}
+\usepackage[htt]{hyphenat}   % allow hyphenation inside \texttt
+% Allow line breaks after underscores, slashes, and dots in inline code
+\let\oldus\_
+\renewcommand{\_}{\oldus\hspace{0pt}}
+\newcommand{\brk}{\hspace{0pt}}
+\emergencystretch=3em
+
+\definecolor{codebg}{gray}{0.96}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{gray!50},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, xleftmargin=2pt, xrightmargin=2pt,
+  commentstyle=\color{green!40!black}, keywordstyle=\color{blue!60!black},
+  literate={≈}{{$\approx$}}1,
+}
+\lstdefinelanguage{json}{morestring=[b]"}
+\newcommand{\tqg}{\textsc{TQG}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{The Quantum Garage (\tqg{})}\\[2pt]\large A Practical Tutorial for Engineers, Computer Scientists, Programmers, and Physicists}
+\author{}
+\date{\tqg{} v0.32}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section{Introduction}
+\tqg{} is a toolbox in which \emph{quantum algorithms are reusable subroutines}. You describe a problem, \tqg{} synthesizes a quantum circuit, and you can export it to Qiskit, Cirq, or OpenQASM, or run it on a simulator. It can be used as a \textbf{Python library}, from the \texttt{tqg} \textbf{command line}, or through an \textbf{MCP server} so that AI assistants can call it as tools. No prior experience with quantum programming frameworks is needed.
+
+\section{Mental Model}
+\begin{center}
+\texttt{Problem spec} $\rightarrow$ \texttt{Algorithm (method + hyperparameters)} $\rightarrow$ \texttt{Quantum intermediate representation (IR)} $\rightarrow$ \texttt{Qiskit / Cirq / OpenQASM / QIR / simulators}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Subroutine}: a compiled, composable circuit block (\texttt{CompiledSubroutine}). It can be inverted, controlled, raised to a power, amplified, and embedded in larger circuits.
+\item \textbf{Intermediate representation)}: one language-neutral circuit format, so any algorithm works with any quantum language.
+\item \textbf{Three actions} repeated across all algorithms: \emph{analyze} (cheap classical diagnostics and resource estimates), \emph{compile} (build the circuit), and \emph{estimate/run} (execute and return numbers).
+\end{itemize}
+\textbf{Qubit order.} \tqg{} uses big-endian order (\texttt{"ZIII"} means $Z$ on the first qubit), the textbook convention. Conversion to Qiskit's order is automatic.
+
+\section{Installation}
+\begin{lstlisting}[language=bash]
+python -m venv .venv
+.\.venv\Scripts\pip install -e ".[dev]"   # extras: pennylane, qrisp, aer
+.\.venv\Scripts\tqg list                  # sanity check
+\end{lstlisting}
+Entry points: \texttt{tqg} (command line) and \texttt{tqg-mcp} (MCP server).
+
+\section{Implemented Algorithms (29 of 85 Quantum Algorithm Zoo Entries)}
+Each entry gives the intuition and a practical use.
+
+\subsection{Simulation and Physics}
+\begin{longtable}{@{}p{3.3cm}p{6.3cm}p{5.3cm}@{}}
+\toprule \textbf{Algorithm} & \textbf{Intuition} & \textbf{Practical use}\\ \midrule \endhead
+Simulating Quantum Hamiltonian Dynamics & Let a quantum computer \emph{play out} how a system evolves in time, $e^{-iHt}$, by chopping time into gate-sized steps. Ten strategies from simple Trotter to optimal signal processing. & Materials, reaction chemistry, battery and catalyst design, nuclear physics; a building block for most other entries.\\[3pt]
+Preparing Eigenstates and Thermal States & Prepare the lowest-energy (or a chosen) state, or a ``warm'' mixed state at temperature $1/\beta$. & Molecular ground-state energies, initial states, quantum statistical mechanics.\\[3pt]
+Quantum Chaos and Dynamical Correlations & Measure how fast information scrambles (OTOCs, Loschmidt echo) by evolving forward, poking, and evolving backward. & Thermalization studies, black-hole-inspired physics, benchmarking device complexity.\\[3pt]
+Partition Functions & Count weighted configurations of a system (Potts/Tutte). & Statistical physics, network reliability, phase transitions.\\[3pt]
+Adiabatic Algorithms & Slowly morph an easy problem into a hard one so the system stays in its best state. & Optimization, annealing workflows.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Optimization, Numerics, and Machine Learning}
+\begin{longtable}{@{}p{3.3cm}p{6.3cm}p{5.3cm}@{}}
+\toprule \textbf{Algorithm} & \textbf{Intuition} & \textbf{Practical use}\\ \midrule \endhead
+Linear Systems & Solve $Ax=b$, returning a quantum state that encodes $x$ for sparse $A$. & Engineering simulation, regression, when properties of $x$ matter rather than every entry.\\[3pt]
+Linear and Nonlinear Differential Equations & Encode time stepping of an ODE/PDE (Carleman linearization for nonlinear) into one large linear problem. & Fluid dynamics, plasma, epidemic and reaction models.\\[3pt]
+Spectral Sums & Estimate $\mathrm{tr}\,f(A)$: log-determinant, trace of inverse, von Neumann entropy, spanning-tree counts. & Gaussian processes, network science, quantum information.\\[3pt]
+Quantum Approximate Optimization (QAOA) & Alternate ``problem'' and ``mixer'' rotations with tunable angles to find good solutions of combinatorial problems (MaxCut, $k$-SAT, SK model). & Logistics, scheduling, portfolio and graph problems.\\[3pt]
+Decoded Quantum Interferometry & Turn optimization into a coding-theory decoding problem solved coherently. & Max-XORSAT, polynomial intersection, structured optimization.\\[3pt]
+Lattice Problems by Filtering & Use quantum filtering to search lattices for short vectors. & Cryptanalysis research, integer programming.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Algebra and Number Theory}
+\begin{longtable}{@{}p{3.3cm}p{6.3cm}p{5.3cm}@{}}
+\toprule \textbf{Algorithm} & \textbf{Intuition} & \textbf{Practical use}\\ \midrule \endhead
+Factoring (Shor and variants) & Find the hidden period of modular multiplication, which reveals the factors. \tqg{} also gives resource estimates (e.g., RSA-2048 scale). & Cryptographic risk assessment, post-quantum migration planning.\\[3pt]
+Discrete Logarithm & Same period-finding trick for $g^x=h$. & Elliptic-curve and Diffie--Hellman cryptanalysis planning.\\[3pt]
+Pell's Equation, Principal Ideal, Unit Group, Class Group & Period finding in number fields. & Computational number theory; cryptanalysis of some lattice schemes.\\[3pt]
+Gauss Sums & Estimate sums of roots of unity over finite fields. & Number theory, coding theory.\\[3pt]
+Algebraically Structured Lattice Problems & Exploit ring structure in ideal and module lattices. & Post-quantum security analysis.\\[3pt]
+Group Representations & Estimate matrix elements and multiplicities of group representations. & Symmetry analysis in physics and chemistry.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Topology, Counting, and Graph-Type Problems}
+\begin{longtable}{@{}p{3.3cm}p{6.3cm}p{5.3cm}@{}}
+\toprule \textbf{Algorithm} & \textbf{Intuition} & \textbf{Practical use}\\ \midrule \endhead
+Knot Invariants (Jones, HOMFLY, Khovanov) & Evaluate a knot's polynomial by running its braid as a circuit. & Topology, polymer entanglement, topological quantum computing.\\[3pt]
+Three-manifold Invariants & The same idea for three-dimensional spaces (Turaev--Viro, surgery). & Mathematical physics.\\[3pt]
+Zeta Functions & Count points on algebraic varieties over finite fields. & Number theory, coding theory.\\[3pt]
+Weight Enumerators & Count codewords of each weight in a code. & Error-correcting code design.\\[3pt]
+String Rewriting & Evaluate rewriting and group-word problems with operator walks. & Formal languages, algebraic computing.\\[3pt]
+Matrix Powers & Estimate entries of $A^k$. & Graph walk counts, Markov chains.\\[3pt]
+Probabilistic Sampling & Sample from hard distributions. & Statistical inference, Monte Carlo acceleration.\\[3pt]
+Electrical Resistance & Effective resistance of a network via a quantum walk. & Network design, graph analysis.\\
+\bottomrule
+\end{longtable}
+
+Everything is searchable at runtime: \texttt{tqg list}, \texttt{tqg info <slug>}, or the MCP tool \texttt{list\_zoo\_algorithms}.
+
+\subsection{Cross-Cutting Capabilities}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Languages}: Qiskit, Cirq, PennyLane, Qrisp, OpenQASM 2/3, LLVM QIR, plus a binary plug-in interface for foreign toolchains.
+\item \textbf{Simulators}: exact statevector, noisy, MPS (30--60+ qubits), stabilizer (100+ qubits), Pauli propagation.
+\item \textbf{Error handling}: zero-noise extrapolation, twirling, dynamical decoupling, readout mitigation.
+\item \textbf{Fault tolerance}: surface and qLDPC codes with BP-OSD decoding, lattice-surgery scheduling, resource estimation.
+\item \textbf{Scale-out and verification}: multi-QPU circuit knitting, T-count optimization, equivalence checking at 100+ qubits.
+\item \textbf{Beyond qubits}: qudits, continuous-variable photonics, neutral-atom analog programs.
+\item \textbf{Developer tools}: automatic differentiation, pulse compilation, hardware-drift telemetry, optional Rust acceleration.
+\end{itemize}
+
+\section{Step-by-Step Example: A Quantum Magnet}
+\textbf{Scenario.} Four spins (tiny magnets) sit in a line. Neighbors like to point the same way (coupling $J=1$), while a sideways magnetic field ($h=0.7$) tries to tip them over: the \emph{transverse-field Ising model}, a standard model of magnetic materials. Starting with all spins ``up'' ($|0000\rangle$), after time $t=0.8$, what is the average orientation of spin~0, and how correlated are spins 0 and 1? Figure~\ref{fig:fig01_scenario} shows the setup and the answer we will compute. The full script is \texttt{examples/tutorial\_quickstart.py}; every plot in this section is produced by \texttt{docs/figures/make\_tutorial\_figures.py} using \tqg{} itself.
+
+\fig{fig01_scenario}{1.0}{The quantum magnet. Left: initial state, all spins up ($\langle Z\rangle=+1$). Green springs are the couplings $J$ and orange arrows the sideways field $h$. Right: after $t=0.8$ the field has partially tipped the spins; arrow length equals the computed $\langle Z_i\rangle$. End spins tip more because they have only one neighbor holding them in place.}
+
+\textbf{How to read qubits as spins.} Each spin is one qubit: $|0\rangle$ means ``up'' and $|1\rangle$ ``down.'' The number $\langle Z_i\rangle$ runs from $+1$ (surely up) to $-1$ (surely down); $0$ means a 50/50 mix.
+
+\subsection{Using \tqg{} as a Python Library}
+\textbf{Step 1 --- Describe the physics.}
+\begin{lstlisting}[language=Python]
+import tqg
+ham = tqg.transverse_field_ising(4, j_coupling=1.0, h_field=0.7)
+# H = -1.0 sum Z_i Z_{i+1} - 0.7 sum X_i   (7 Pauli terms)
+\end{lstlisting}
+In formula form,
+\[ H \;=\; -J\sum_{i=0}^{2} Z_i Z_{i+1} \;-\; h\sum_{i=0}^{3} X_i,\qquad J=1,\; h=0.7. \]
+The first sum rewards aligned neighbors; the second pushes spins sideways. \tqg{} stores $H$ as a list of seven \emph{Pauli terms} (Figure~\ref{fig:fig02_hamiltonian_terms}).
+
+\fig{fig02_hamiltonian_terms}{0.82}{The Hamiltonian as \tqg{} sees it. Each row is one Pauli term: blue $Z$ cells mark the qubits in a bond term, orange $X$ cells the field terms. Right: each term's coefficient.}
+
+Any Hamiltonian works: a dictionary such as \texttt{\{"ZZII": -1.0, "XIII": -0.7\}}, a Qiskit \texttt{SparsePauliOp}, a Cirq \texttt{PauliSum}, a molecular model (\texttt{tqg.h2\_molecular\_hamiltonian()}), or a time-dependent one.
+
+\textbf{Step 2 --- Compile the subroutine} (the circuit for $e^{-iHt}$).
+\begin{lstlisting}[language=Python]
+sub = tqg.build_hamiltonian_subroutine(
+    ham, time=0.8,
+    method="suzuki_trotter", suzuki_order=2,   # recipe + accuracy knob
+    error_budget=1e-4,                         # TQG picks the step count
+)
+print(sub.num_qubits, len(sub.ir.instructions))
+\end{lstlisting}
+Knobs to explore: \texttt{method} (\texttt{lie\_trotter}, \texttt{qdrift}, \texttt{lcu\_taylor}, \texttt{qubitization\_qsp}, \texttt{gqsp}, \texttt{exact\_matrix}, \dots), \texttt{target\_language}, \texttt{num\_ctrl\_qubits}, \texttt{inverse}, and \texttt{coupling\_map}/\texttt{basis\_gates} to match a real chip.
+
+\textbf{What the compiler does (Trotterization).} A quantum computer cannot apply $e^{-iHt}$ in one go, because the bond and field terms do not commute. The Suzuki--Trotter recipe splits the time into $r$ short steps $\Delta t=t/r$; in each step it applies every term separately as a simple gate (Figure~\ref{fig:fig03_trotter_idea}). Shorter steps track the true evolution more closely.
+
+\fig{fig03_trotter_idea}{1.0}{Left: the exact evolution of $\langle Z_0\rangle$ (black) versus a coarse 2-step and a finer 5-step product formula; more steps follow the curve better. Right: one time step as a circuit: $ZZ$ rotations on the three bonds (two of them in parallel), then an $X$ rotation on every spin, repeated $r$ times.}
+
+\textbf{The accuracy knob.} \texttt{error\_budget} tells \tqg{} how close to the exact evolution the circuit must be; \tqg{} then picks the number of steps from a rigorous error bound. Higher-order formulas reach a given accuracy with fewer gates (Figure~\ref{fig:fig04_accuracy_vs_cost}). The bound is conservative: for this small example the automatic choice (about 2{,}000 two-qubit gates, 3{,}300 gates in total) achieves an error of $6\times10^{-6}$, well below the budget. If you know your problem, pass \texttt{trotter\_steps} directly or loosen the budget to shrink the circuit.
+
+\fig{fig04_accuracy_vs_cost}{0.62}{Accuracy versus cost for three product formulas, each run with 1 to 32 time steps. The error is the distance between the circuit's operation and the exact one. The star marks the circuit \tqg{} builds for \texttt{error\_budget=1e-4}.}
+
+\textbf{Step 3 --- Validate against the exact answer} (possible because the system is tiny).
+\begin{lstlisting}[language=Python]
+u_tqg = sub.to_unitary("big")   # compare with scipy.linalg.expm(-1j*0.8*H)
+# measured operator-norm error: about 6e-6, within the requested budget
+\end{lstlisting}
+For 4 qubits the whole operation is a $16\times16$ matrix, so it can be compared entry by entry with the exact $e^{-iHt}$ (Figure~\ref{fig:fig05_validation}). For larger systems this check becomes impossible classically, which is exactly when a quantum computer is useful; then you rely on the error bound and spot checks on smaller instances.
+
+\fig{fig05_validation}{1.0}{Validation. The magnitude of every matrix entry of the exact evolution (left) and of the \tqg{} circuit (middle) look identical; the entry-wise difference (right) is between $10^{-9}$ and $10^{-6}$.}
+
+\textbf{Step 4 --- Export to anything.}
+\begin{lstlisting}[language=Python]
+qasm   = sub.to_language("openqasm3")
+cirq_c = sub.to_cirq_circuit()
+qk_c   = sub.to_qiskit_circuit()
+\end{lstlisting}
+The subroutine also composes: \texttt{sub.compose\_into(parent, ...)}, \texttt{sub.controlled()}, \texttt{sub.inverse()}, \texttt{sub.power(3)}.
+
+\fig{fig06_export}{0.95}{One subroutine, many destinations. The same neutral circuit is translated into Qiskit or Cirq objects, OpenQASM~3 or QIR text, or sent to a simulator or quantum processor. Right: the actual first lines of the OpenQASM~3 export (single-step version for brevity).}
+
+\textbf{Step 5 --- Run it.}
+\begin{lstlisting}[language=Python]
+res = tqg.simulate_hamiltonian(
+    ham, time=0.8, initial_state="0000",
+    observables=[{"ZIII": 1.0}, {"ZZII": 1.0}],
+)
+print(res.fidelity_vs_exact, res.expectation_values)
+# fidelity ~ 1.00000000, <Z0> ~ +0.5439, <Z0 Z1> ~ +0.4940
+\end{lstlisting}
+The two numbers answer our question: spin~0 is still mostly up ($\langle Z_0\rangle\approx0.54$, i.e., about 77\% probability of reading ``up''), and spins 0 and 1 remain positively correlated ($\langle Z_0Z_1\rangle\approx0.49$). Running the same subroutine for many times $t$ reveals the full dynamics (Figures~\ref{fig:fig07_dynamics} and~\ref{fig:fig08_spacetime}).
+
+\fig{fig07_dynamics}{1.0}{Dynamics from $t=0$ to $3$. Lines: exact physics; circles: \tqg{} circuits run at each time. Stars mark the tutorial's answer at $t=0.8$. Left: end spin 0 tips faster than inner spin 1. Right: the neighbor correlation drops and later revives.}
+
+\fig{fig08_spacetime}{0.85}{The same story as a space--time map: each row is a spin, color is $\langle Z_i\rangle$. The edges (spins 0 and 3) lose their orientation first; the dashed line marks $t=0.8$.}
+
+\textbf{What a real device returns.} A quantum computer does not output $\langle Z_0\rangle$ directly; each run (``shot'') returns a 4-bit string. Averaging many shots gives the expectation values. With \texttt{mode="shots"} \tqg{} imitates this (Figure~\ref{fig:fig09_measurements}).
+
+\fig{fig09_measurements}{0.95}{Measurement outcomes at $t=0.8$. Blue: exact probabilities; orange: frequencies from 4{,}000 simulated shots. Most often nothing has flipped (\texttt{0000}); single flips of an end spin (\texttt{0001}, \texttt{1000}) come next.}
+Add \texttt{two\_qubit\_depolarizing=0.005, zne\_enabled=True} for noisy, mitigated execution, or \texttt{mode="shots", shots=4096} for sampling.
+
+\textbf{Noise and mitigation.} Real hardware makes errors, which pull results toward zero. Zero-noise extrapolation (ZNE) deliberately runs the circuit at amplified noise levels and extrapolates back to the noise-free value (Figure~\ref{fig:fig10_noise_zne}).
+
+\fig{fig10_noise_zne}{0.6}{Effect of two-qubit gate errors on $\langle Z_0\rangle$ (a 3-step circuit, simulated with noise). Red: raw noisy result; green: after zero-noise extrapolation, which recovers the noise-free circuit value (solid line). The dotted line is the exact physics; the small gap to it is the error of using only 3 time steps.}
+
+\textbf{Step 6 (optional) --- Same pattern, different algorithm.} Every algorithm exposes \texttt{analyze\_*}, \texttt{build\_*\_subroutine}, and \texttt{estimate\_*}. For example, QAOA:
+\begin{lstlisting}[language=Python]
+res = tqg.solve_qaoa_maxcut("ring_of_disagreements_c4", depth_p=2)
+print(res.expectation_values)   # about 4.0, the maximum cut of a 4-node ring
+\end{lstlisting}
+MaxCut asks how to color the nodes of a graph in two colors so that as many edges as possible connect different colors; it models, for example, splitting a network into two balanced groups. On a 4-node ring, QAOA places all its probability on the two perfect answers (Figure~\ref{fig:fig11_qaoa_maxcut}).
+
+\fig{fig11_qaoa_maxcut}{0.95}{QAOA on a 4-node ring. Left: an optimal coloring cuts all 4 edges (red). Right: probability of each assignment after QAOA with $p=2$ layers; the two optimal colorings (\texttt{0101}, \texttt{1010}) receive all of it, versus $1/16$ for random guessing.}
+See the \texttt{examples/} directory (numbered demos) and \texttt{docs/manuals/} (one manual per algorithm).
+
+\subsection{Using \tqg{} Through the MCP Server}
+The Model Context Protocol lets an AI assistant or any program call \tqg{}'s 98 tools with JSON.
+
+\textbf{Step 1 --- Start the server.}
+\begin{lstlisting}[language=bash]
+tqg-mcp                        # stdio transport (default for AI clients)
+tqg mcp --transport http       # Streamable HTTP
+\end{lstlisting}
+
+\textbf{Step 2 --- Register it with an AI client} (generic configuration; key names vary by client):
+\begin{lstlisting}[language=json]
+{ "mcpServers": { "quantum-garage": { "command": "tqg-mcp" } } }
+\end{lstlisting}
+Then ask the assistant, e.g., ``Use the quantum-garage tools to simulate a 4-spin Ising chain for $t=0.8$ and report $\langle Z_0\rangle$.'' Figure~\ref{fig:fig12_mcp_sequence} shows the conversation that follows.
+
+\fig{fig12_mcp_sequence}{0.95}{How an AI assistant uses \tqg{} through MCP. The assistant discovers the tools, checks the problem cheaply with \texttt{analyze\_hamiltonian}, runs \texttt{simulate\_hamiltonian}, and reports the same $\langle Z_0\rangle\approx0.54$ as the Python library.}
+
+\textbf{Step 3 --- What happens on the wire} (JSON-RPC, one message per line; runnable client: \texttt{examples/tutorial\_mcp\_client.py}).
+\begin{enumerate}[leftmargin=*]
+\item \texttt{initialize} returns the server name and version; the client then sends \texttt{notifications/initialized}.
+\item \texttt{tools/list} returns 98 tools, named \texttt{analyze\_<x>}, \texttt{compile\_<x>\_subroutine}, \texttt{estimate\_<x>} per algorithm, plus utilities such as \texttt{list\_zoo\_algorithms}, \texttt{estimate\_logical\_resources}, \texttt{optimize\_and\_verify\_circuit}, and \texttt{compile\_qec\_and\_decode}.
+\item \texttt{tools/call} \textbf{analyze} (free, instant):
+\begin{lstlisting}[language=json]
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{
+ "name":"analyze_hamiltonian",
+ "arguments":{"hamiltonian":{"ZZII":-1,"IZZI":-1,"IIZZ":-1,
+   "XIII":-0.7,"IXII":-0.7,"IIXI":-0.7,"IIIX":-0.7},
+   "evolution_time":0.8}}}
+\end{lstlisting}
+It returns \texttt{num\_qubits}, \texttt{one\_norm}, \texttt{commutator\_bound\_alpha}, and \texttt{estimated\_resources}, helping an agent pick a method before spending compute.
+\item \texttt{tools/call} \textbf{simulate}:
+\begin{lstlisting}[language=json]
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{
+ "name":"simulate_hamiltonian",
+ "arguments":{"hamiltonian":{ ...same... },"evolution_time":0.8,
+   "method":"suzuki_trotter","initial_state":"0000",
+   "observables":[{"ZIII":1.0}]}}}
+\end{lstlisting}
+It returns \texttt{expectation\_values} ($\approx 0.5439$, matching the library), \texttt{fidelity\_vs\_exact} ($\approx 1$), \texttt{resources}, and \texttt{counts}.
+\end{enumerate}
+Tool results arrive as JSON text in \texttt{result.content[0].text}. Other \texttt{compile\_*} tools accept \texttt{export\_format} (e.g., \texttt{"openqasm3"}) so an agent can hand a circuit to another system.
+
+\subsection{Command Line}
+\begin{lstlisting}[language=bash]
+tqg list                       # all Zoo entries and plug-ins
+tqg info simulating_quantum_hamiltonian_dynamics
+tqg launch my_config.yaml      # run a declarative configuration
+tqg export ...                 # OpenQASM / QIR export
+tqg verify | qec | krylov | multi-qpu | pulse | telemetry
+\end{lstlisting}
+Run \texttt{tqg <command> --help} for options.
+
+\section{Choosing Your Path}
+\begin{tabular}{@{}p{3.6cm}p{11cm}@{}}
+\toprule \textbf{You are a\dots} & \textbf{Start with}\\ \midrule
+Software engineer & The library example, then \texttt{tqg launch} configurations and the MCP server.\\
+Computer scientist & \texttt{analyze\_*} resource estimates, \texttt{docs/theoretical\_foundations.md}, QAOA and DQI examples.\\
+Physicist or chemist & Hamiltonian simulation, eigenstate/thermal states, and chaos (OTOC) manuals in \texttt{docs/manuals/}.\\
+Cryptography or mathematics & Factoring, discrete log, and lattice examples with logical resource estimates.\\
+AI-agent builder & The MCP section and the prompts and resources exposed by the server.\\
+\bottomrule
+\end{tabular}
+
+\section{Current Caveats}
+\begin{itemize}[leftmargin=*]
+\item Everything here runs on \emph{classical simulators} unless you connect real hardware; exact verification works only for small qubit counts.
+\item Quantum speedups are asymptotic and need fault-tolerant machines; at toy sizes classical code is faster. \tqg{}'s resource estimators show where the crossover lies.
+\item 29 of 85 Zoo algorithms are implemented; the rest are added incrementally with the same analyze/compile/estimate pattern.
+\end{itemize}
+
+\section{Where to Go Next}
+\begin{itemize}[leftmargin=*]
+\item Examples: \texttt{examples/}
+\item Per-algorithm manuals: \texttt{docs/manuals/}
+\item Design notes: \texttt{docs/architecture.md}
+\item Reproduce this tutorial:
+\begin{lstlisting}[language=bash]
+python examples/tutorial_quickstart.py
+python examples/tutorial_mcp_client.py
+\end{lstlisting}
+\end{itemize}
+
+\end{document}

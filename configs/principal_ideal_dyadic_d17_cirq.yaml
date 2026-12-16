@@ -1,0 +1,25 @@
+name: principal_ideal_dyadic_d17_cirq
+algorithm: principal_ideal
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: pip_d17_dyadic_principal
+  problem_type: real_quadratic_pip
+  discriminant_d: 17
+  ideal_p: 3
+  ideal_q: 8
+
+hyperparameters:
+  method: compiled_dyadic_generator_circuit
+  dyadic_phase_qubits: 5
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

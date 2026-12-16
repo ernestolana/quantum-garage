@@ -1,0 +1,23 @@
+name: series_parallel_kron_cirq
+algorithm: electrical_resistance
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  network: series_parallel_diamond_4
+  problem_type: effective_resistance
+  source_vertex: 0
+  target_vertex: 3
+
+hyperparameters:
+  method: series_parallel_star_mesh_reducer
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

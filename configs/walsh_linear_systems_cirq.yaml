@@ -1,0 +1,21 @@
+name: walsh_linear_systems_cirq
+algorithm: linear_systems
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: walsh_z2_hypercube_8
+  problem_type: bilinear_overlap
+
+hyperparameters:
+  method: semiclassical_spectral_interferometer
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

@@ -1,0 +1,28 @@
+name: thue_brickwork_string_rewriting_cirq
+algorithm: string_rewriting
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  system: janzing_wocjan_bqp_4
+  steps: 3
+  problem_type: unitary_transition_diff
+  walk_time: 0.6
+  quadrature: real
+  observables:
+    - Z: 1.0
+
+hyperparameters:
+  method: local_rule_brickwork_trotter
+  trotter_steps: 4
+  suzuki_order: 2
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

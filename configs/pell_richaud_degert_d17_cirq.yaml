@@ -1,0 +1,23 @@
+name: pell_richaud_degert_d17_cirq
+algorithm: pell_s_equation
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: rd_fermat_d17
+  problem_type: pell_regulator
+  discriminant_d: 17
+
+hyperparameters:
+  method: compiled_rd_type_regulator_circuit
+  qft_qubits: 6
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

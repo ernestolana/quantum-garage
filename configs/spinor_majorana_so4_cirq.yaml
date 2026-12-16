@@ -1,0 +1,24 @@
+name: spinor_majorana_so4_cirq
+algorithm: matrix_elements_and_multiplicity_coefficients_of_group_representations
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: so4_chiral_spinor_plus
+  problem_type: orthogonal_spinor_element
+  row_index: 0
+  col_index: 0
+  quadrature: real
+
+hyperparameters:
+  method: spinor_majorana_pauli_network
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

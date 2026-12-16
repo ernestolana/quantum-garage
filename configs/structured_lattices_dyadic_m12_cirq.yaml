@@ -1,0 +1,17 @@
+name: structured_lattices_dyadic_m12_cirq
+algorithm: structured_lattices
+language:
+  source_language: cirq
+  target_language: cirq
+parameters:
+  instance: cyc_m12_composite_conductor_svp
+  problem_type: cyclotomic_ideal_svp
+hyperparameters:
+  method: compiled_dyadic_log_unit_circuit
+  qft_precision_qubits: 3
+  error_budget: 0.001
+compilation:
+  compilation_mode: full_circuit
+execution:
+  backend: statevector
+  shots: 0

@@ -1,0 +1,26 @@
+name: knill_laflamme_qwgt_cirq
+algorithm: weight_enumerators
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  code: knill_laflamme_bqp_4
+  enumerator_type: knill_laflamme_bqp
+  x_var: 4.0
+  y_var: 3.0
+  quadrature: real
+  observables:
+    - Z: 1.0
+
+hyperparameters:
+  method: knill_laflamme_pauli_network
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

@@ -1,0 +1,27 @@
+name: lens_space_turaev_viro_heegaard_cirq
+algorithm: three_manifold_invariants
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  manifold: lens_3_1
+  presentation: heegaard
+  invariant_type: turaev_viro
+  modular_category: su2_k
+  root_of_unity_r: 5
+  normalization: tqft
+  observables:
+    - Z: 1.0
+
+hyperparameters:
+  method: heegaard_swap_turaev_viro
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

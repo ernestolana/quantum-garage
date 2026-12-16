@@ -1,0 +1,16 @@
+name: class_group_biasse_song_arbitrary_degree_qre
+algorithm: class_group
+language:
+  source_language: qiskit
+  target_language: qiskit
+parameters:
+  instance: arbitrary_degree_deg16_512bit
+  problem_type: arbitrary_degree_class_group
+hyperparameters:
+  method: biasse_song_s_unit_class_group_hsp
+  error_budget: 1.0e-6
+compilation:
+  compilation_mode: resource_only
+execution:
+  backend: statevector
+  shots: 0

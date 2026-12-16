@@ -1,0 +1,21 @@
+name: jsw_reed_solomon_opi_f5_qiskit
+algorithm: optimization_by_decoded_quantum_interferometry
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: reed_solomon_opi_f5_4x3
+  problem_type: optimal_polynomial_intersection
+
+hyperparameters:
+  method: dqi_reed_solomon_opi
+  error_budget: 1.0e-6
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

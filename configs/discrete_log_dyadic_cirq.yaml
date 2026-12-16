@@ -1,0 +1,24 @@
+name: discrete_log_dyadic_cirq
+algorithm: discrete_log
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: shor_mod5_dyadic
+  problem_type: modular_dlp
+  modulus_n: 5
+  base_a: 2
+  target_b: 3
+
+hyperparameters:
+  method: pohlig_hellman_dyadic_lifting
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

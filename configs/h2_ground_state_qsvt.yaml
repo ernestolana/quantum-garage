@@ -1,0 +1,21 @@
+algorithm: preparing_eigenstates_and_thermal_states
+name: h2_ground_state_qsvt
+language:
+  source_language: qiskit
+  target_language: qiskit
+parameters:
+  hamiltonian:
+    model: h2
+    representation: 2qubit
+  state_type: ground_state
+  observables:
+    - model: h2
+      representation: 2qubit
+hyperparameters:
+  method: qsvt_chebyshev
+  error_budget: 1.0e-6
+compilation:
+  optimization_level: 1
+platform:
+  provider: local_simulator
+  mode: statevector

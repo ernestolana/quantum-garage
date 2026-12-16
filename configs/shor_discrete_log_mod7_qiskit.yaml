@@ -1,0 +1,24 @@
+name: shor_discrete_log_mod7_qiskit
+algorithm: discrete_log
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: shor_mod7_primitive
+  problem_type: modular_dlp
+  modulus_n: 7
+  base_a: 3
+  target_b: 4
+
+hyperparameters:
+  method: shor_bivariate_qft
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

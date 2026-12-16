@@ -1,0 +1,16 @@
+[package]
+name = "tqg_core"
+version = "0.18.0"
+edition = "2021"
+description = "Zero-dependency multithreaded native Rust acceleration kernel for The Quantum Garage (TQG)."
+license = "Apache-2.0"
+
+[lib]
+name = "tqg_core"
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

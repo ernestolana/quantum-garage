@@ -1,0 +1,20 @@
+algorithm: matrix_powers
+name: janzing_wocjan_ternary_bqp_qiskit
+language:
+  source_language: qiskit
+  target_language: qiskit
+parameters:
+  matrix: janzing_wocjan_ternary_4
+  power: 3
+  problem_type: diagonal_element
+  row_index: 0
+  observables:
+    - Z: 1.0
+hyperparameters:
+  method: chebyshev_qsvt_walk
+  error_budget: 1.0e-5
+compilation:
+  optimization_level: 1
+platform:
+  provider: local_simulator
+  mode: statevector

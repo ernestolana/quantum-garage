@@ -1,0 +1,23 @@
+name: factoring_involution_15_cirq
+algorithm: factoring
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: shor_15_involution_a4
+  problem_type: prime_factorization
+  integer_n: 15
+  base_a: 4
+
+hyperparameters:
+  method: compiled_modular_involution_qpe
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

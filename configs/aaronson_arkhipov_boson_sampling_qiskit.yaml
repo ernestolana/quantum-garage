@@ -1,0 +1,21 @@
+name: aaronson_arkhipov_boson_sampling_qiskit
+algorithm: probabilistic_sampling
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: boson_qft_4m_3p
+  distribution_type: boson_sampling
+
+hyperparameters:
+  method: boson_sampling_fock
+  error_budget: 1.0e-5
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

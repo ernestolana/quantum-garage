@@ -1,0 +1,22 @@
+name: clz_sis_infty_duality_cirq
+algorithm: lattice_problems_by_filtering
+
+language:
+  source_language: cirq
+  target_language: cirq
+
+parameters:
+  instance: regev_bdd_dyadic_q4_in_lattice
+  problem_type: bdd_coset_overlap
+  quadrature: real
+
+hyperparameters:
+  method: dyadic_qubit_clifford_filter
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: cirq_simulator
+  mode: statevector

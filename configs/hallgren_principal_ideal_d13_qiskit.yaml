@@ -1,0 +1,26 @@
+name: hallgren_principal_ideal_d13_qiskit
+algorithm: principal_ideal
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: pip_d13_principal_gen
+  problem_type: real_quadratic_pip
+  discriminant_d: 13
+  ideal_p: 1
+  ideal_q: 4
+
+hyperparameters:
+  method: hallgren_bivariate_pip_hsp
+  q1_qft_qubits: 5
+  q2_pip_qubits: 2
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

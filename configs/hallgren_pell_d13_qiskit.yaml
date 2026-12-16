@@ -1,0 +1,23 @@
+name: hallgren_pell_d13_qiskit
+algorithm: pell_s_equation
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  instance: pell_d13_narayana_odd
+  problem_type: pell_regulator
+  discriminant_d: 13
+
+hyperparameters:
+  method: hallgren_irrational_hsp_qft
+  qft_qubits: 7
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector

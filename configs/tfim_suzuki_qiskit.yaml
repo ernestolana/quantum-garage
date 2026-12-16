@@ -1,0 +1,31 @@
+algorithm: simulating_quantum_hamiltonian_dynamics
+name: tfim_4q_suzuki4
+language:
+  source_language: qiskit
+  target_language: qiskit
+  bridge_mode: ir_direct
+  endianness: big
+parameters:
+  hamiltonian:
+    model: tfim
+    num_qubits: 4
+    j_coupling: 1.0
+    h_field: 0.65
+    periodic: false
+  evolution_time: 0.9
+  initial_state: "1010"
+  observables:
+    - ZIII: 1.0
+    - ZZII: 1.0
+hyperparameters:
+  method: commuting_trotter
+  suzuki_order: 4
+  error_budget: 0.0001
+  cx_structure: fountain
+compilation:
+  optimization_level: 2
+  coupling_map: linear
+platform:
+  provider: local_simulator
+  mode: statevector
+  shots: 4096

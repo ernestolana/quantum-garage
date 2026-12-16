@@ -1,0 +1,22 @@
+name: kedlaya_hyperelliptic_zeta_qiskit
+algorithm: zeta_functions
+
+language:
+  source_language: qiskit
+  target_language: qiskit
+
+parameters:
+  curve: hyperelliptic_g2_f3
+  zeta_type: jacobian_class_group
+  extension_r: 1
+
+hyperparameters:
+  method: kedlaya_jacobian_hsp
+  error_budget: 1.0e-4
+
+compilation:
+  optimization_level: 1
+
+platform:
+  provider: local_simulator
+  mode: statevector
