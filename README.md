@@ -1,5 +1,6 @@
 # The Quantum Garage (TQG)
 
+
 > **A Modular Operating System for Quantum Subroutines — built for the entire [Quantum Algorithm Zoo](https://quantumalgorithmzoo.org).**
 
 **The Quantum Garage (TQG)** is a general, language-agnostic quantum computing framework in which quantum algorithms are engineered as **composable, deeply tunable subroutines** rather than isolated single-purpose scripts. By decoupling mathematical problem definitions, synthesis algorithms, intermediate representations, quantum SDKs, and execution backends, **TQG** lets quantum developers configure, synthesize, compose, control, invert, and execute any quantum subroutine across quantum SDKs (**Qiskit**, **Cirq**, **OpenQASM 2/3**, with plugin hooks for **PennyLane** and **Qrisp**) and across execution targets (exact statevector, density matrix, shot sampling, Kraus hardware noise emulation, and real QPU runtimes).
@@ -429,5 +430,6 @@ Exposed MCP tools (98): `list_zoo_algorithms`, `get_algorithm_info`, `list_langu
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
-#   q u a n t u m - g a r a g e  
+#   q u a n t u m - g a r a g e 
+ 
  
