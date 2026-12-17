@@ -430,6 +430,6 @@ Exposed MCP tools (98): `list_zoo_algorithms`, `get_algorithm_info`, `list_langu
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
-#   q u a n t u m - g a r a g e 
- 
- 
+# quantum-garage
+�
+�
